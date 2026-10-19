@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/ui/Reveal";
 import { FlowDiagram } from "@/components/case/FlowDiagram";
 import { KillChain } from "@/components/case/KillChain";
+import { architectureSteps } from "@/components/case/steps";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -193,8 +194,8 @@ export default async function WorkPage({
               {study.architecture && (
                 <Reveal>
                   <FlowDiagram
-                    title={study.architecture.title}
-                    nodes={study.architecture.nodes}
+                    caption={study.architecture.title}
+                    steps={architectureSteps(study.architecture.nodes)}
                   />
                 </Reveal>
               )}

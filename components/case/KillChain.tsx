@@ -1,55 +1,27 @@
 import type { KillStage } from "@/lib/data";
 
 /**
- * Vertical, escalating kill-chain. Static (always visible — flagship content).
- * Each stage carries a MITRE technique tag; the severity rail deepens toward
- * "impact" using the status ramp (never a categorical hue), with a text label
- * so it never relies on colour alone.
+ * The reconstructed kill chain as an ordered list: each stage with its
+ * ATT&CK technique and what the packets showed. Order is carried by the list
+ * and the stage names, not by index numbers.
  */
-const railTone = [
-  "bg-electric-mark", // recon
-  "bg-threat-warnMark", // access
-  "bg-threat-warnMark", // pivot
-  "bg-threat-critMark", // impact
-];
-
 export function KillChain({ stages }: { stages: KillStage[] }) {
   return (
-    <div className="panel p-6">
-      <h2 className="font-mono text-2xs uppercase tracking-wider2 text-ink-muted">
-        Reconstructed kill chain · IT → OT
-      </h2>
-      <ol className="mt-5 space-y-4">
-        {stages.map((s, i) => (
-          <li key={s.stage} className="relative flex gap-4">
-            {/* rail */}
-            <div className="flex flex-col items-center">
-              <span
-                className={`grid h-9 w-9 flex-none place-items-center rounded-lg font-mono text-xs font-bold text-void ${railTone[i] ?? "bg-electric-mark"}`}
-              >
-                {s.stage}
-              </span>
-              {i < stages.length - 1 && (
-                <span className="mt-1 w-px flex-1 bg-gradient-to-b from-edge to-transparent" />
-              )}
+    <figure>
+      <ol className="space-y-8">
+        {stages.map((s) => (
+          <li key={s.stage} className="grid gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10">
+            <div>
+              <h3 className="text-lead font-semibold leading-tight">{s.label}</h3>
+              <p className="mt-1 text-small text-muted">{s.technique}</p>
             </div>
-
-            <div className="flex-1 pb-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-display text-sm font-semibold tracking-normal text-ink">
-                  {s.label}
-                </h3>
-                <span className="chip font-mono text-emerald-accent">
-                  {s.technique}
-                </span>
-              </div>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                {s.detail}
-              </p>
-            </div>
+            <p className="max-w-[62ch]">{s.detail}</p>
           </li>
         ))}
       </ol>
-    </div>
+      <figcaption className="mt-6 text-small text-ink">
+        The kill chain, reconstructed from the packet captures: from the public web server into the OT network.
+      </figcaption>
+    </figure>
   );
 }

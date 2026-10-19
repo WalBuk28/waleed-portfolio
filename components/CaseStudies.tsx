@@ -1,151 +1,125 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import { caseStudies, type CaseStudy } from "@/lib/data";
-import { Icon } from "@/lib/icons";
-import { SectionHeading } from "./ui/SectionHeading";
-import { Reveal } from "./ui/Reveal";
+import { EvidenceBlock } from "./evidence/Evidence";
+import { FlowDiagram } from "./case/FlowDiagram";
+import { architectureSteps, killChainSteps } from "./case/steps";
 
-const accentRing: Record<string, string> = {
-  emerald: "hover:border-emerald-accent/50 hover:shadow-glow-emerald",
-  electric: "hover:border-electric-accent/50 hover:shadow-glow-electric",
-};
-const accentText: Record<string, string> = {
-  emerald: "text-emerald-accent",
-  electric: "text-electric-accent",
-};
-const accentGrad: Record<string, string> = {
-  emerald: "from-emerald-mark/20",
-  electric: "from-electric-mark/20",
-};
+// The first five (the order Waleed approved) are case files of their own;
+// the rest share the last folder.
+const FOLDERS = 5;
 
-function CaseCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
-  const reduce = useReducedMotion();
+// "Offensive security" → "offensive security", but "SOC platform" and "OT/ICS" keep their capitals
+const lowerFirst = (p: string) => (/^[A-Z][a-z]/.test(p) ? p.charAt(0).toLowerCase() + p.slice(1) : p);
+
+/** "Coursework (CSEC2003D) · Offensive security" → "Coursework (CSEC2003D), offensive security, 2025–26" */
+const where = (c: CaseStudy) =>
+  [c.category.split(" · ").map((p, i) => (i ? lowerFirst(p) : p)).join(", "), c.year].filter(Boolean).join(", ");
+
+function Cover({ study }: { study: CaseStudy }) {
+  if (study.cover === "architecture" && study.architecture)
+    return <FlowDiagram caption={study.architecture.title} steps={architectureSteps(study.architecture.nodes)} />;
+  if (study.cover === "killChain" && study.killChain)
+    return (
+      <FlowDiagram
+        caption="The attack path, reconstructed from the packet captures, with the ATT&CK technique at each stage."
+        steps={killChainSteps(study.killChain)}
+      />
+    );
+  const first = study.evidence?.[0];
+  return first ? <EvidenceBlock item={first} /> : null;
+}
+
+/** A folder: a tab with the title, then the paper body. On tall desktop screens the folders stack as you scroll. */
+function Folder({ index, title, aside, children }: { index: number; title: string; aside?: string; children: React.ReactNode }) {
   return (
-    <motion.div
-      whileHover={reduce ? undefined : { y: -4 }}
-      transition={{ duration: 0.25 }}
-      className={wide ? "md:col-span-2" : ""}
+    <article
+      style={{ "--i": index } as CSSProperties}
+      className="[@media(min-width:1024px)_and_(min-height:860px)]:sticky [@media(min-width:1024px)_and_(min-height:860px)]:top-[calc(var(--nav-h)+var(--i)*4rem)]"
     >
-      <Link
-        href={`/work/${study.slug}`}
-        className={`panel group relative flex h-full flex-col overflow-hidden p-6 transition-all duration-300 ${accentRing[study.accent]}`}
-      >
-        {/* corner glow */}
-        <div
-          className={`pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br ${accentGrad[study.accent]} to-transparent opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100`}
-        />
-
-        <div className="flex items-start justify-between gap-4">
-          <span
-            className={`grid h-11 w-11 place-items-center rounded-xl border border-edge bg-raised ${accentText[study.accent]}`}
-          >
-            <Icon name={study.icon} className="h-5 w-5" />
-          </span>
-          <div className="flex items-center gap-2">
-            {study.featured && (
-              <span className="chip border-emerald-accent/30 text-emerald-accent">
-                Featured
-              </span>
-            )}
-            {study.year && (
-              <span className="font-mono text-2xs text-ink-muted">
-                {study.year}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-5 flex-1">
-          <span className="font-mono text-2xs uppercase tracking-wider2 text-ink-muted">
-            {study.category}
-          </span>
-          <h3 className="mt-2 font-display text-xl font-semibold text-ink transition-colors group-hover:text-white">
-            {study.title}
-          </h3>
-          <p
-            className={`mt-2 text-sm leading-relaxed text-ink-secondary ${wide ? "max-w-2xl" : ""}`}
-          >
-            {wide ? study.summary : study.tagline}
-          </p>
-        </div>
-
-        {/* metrics preview on wide card */}
-        {wide && (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {study.metrics.slice(0, 4).map((m) => (
-              <div
-                key={m.label}
-                className="rounded-lg border border-edge bg-void/40 px-3 py-2.5"
-              >
-                <div
-                  className={`font-display text-lg font-bold ${accentText[study.accent]}`}
-                >
-                  {m.value}
-                </div>
-                <div className="mt-0.5 text-2xs leading-snug text-ink-muted">
-                  {m.label}
-                </div>
-                {m.sub && (
-                  <div className="mt-0.5 text-2xs leading-snug text-ink-muted">
-                    {m.sub}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className="mt-5 flex items-center justify-between">
-          <div className="flex flex-wrap gap-1.5">
-            {study.tags.slice(0, wide ? 4 : 3).map((t) => (
-              <span key={t} className="chip">
-                {t}
-              </span>
-            ))}
-          </div>
-          <span
-            className={`flex items-center gap-1 whitespace-nowrap text-xs font-semibold ${accentText[study.accent]} opacity-0 transition-opacity group-hover:opacity-100`}
-          >
-            Case study
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
-        </div>
-      </Link>
-    </motion.div>
+      {/* the tab row is opaque ground, so a folder sliding over another hides what is beneath */}
+      <div className="flex flex-col gap-1 bg-ground sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <h3 className="w-fit bg-paper px-5 pb-2 pt-3 text-lead font-bold leading-tight sm:px-7 sm:[clip-path:polygon(0_100%,0.75rem_0,calc(100%-0.75rem)_0,100%_100%)] lg:h-11 lg:whitespace-nowrap lg:pt-2.5">
+          {title}
+        </h3>
+        {aside && <p className="pb-2 text-small text-muted max-sm:hidden">{aside}</p>}
+      </div>
+      <div className="bg-paper px-5 pb-8 pt-5 [--evi:var(--bg)] sm:px-7 lg:px-10 lg:pb-10 lg:pt-7">{children}</div>
+    </article>
   );
 }
 
 export function CaseStudies() {
-  const [flagship, ...rest] = caseStudies;
+  const folders = caseStudies.slice(0, FOLDERS);
+  const rest = caseStudies.slice(FOLDERS);
   return (
-    <section id="work" className="section scroll-mt-24 py-24">
-      <SectionHeading
-        eyebrow="Selected work"
-        title={
-          <>
-            {caseStudies.length} deep case studies,{" "}
-            <span className="grad-text">not a wall of logos</span>
-          </>
-        }
-        intro="Each project is written up like an engagement report: the problem, what I did, the evidence, the result and how it was measured, and the limitations. Click any card for the full breakdown."
-      />
-
-      <div className="mt-12 grid gap-5 md:grid-cols-2">
-        <CaseCard study={flagship} wide />
-        {rest.map((s) => (
-          <CaseCard key={s.slug} study={s} />
-        ))}
+    <section id="work" aria-labelledby="work-title" className="wrap pt-24 sm:pt-32">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <h2 id="work-title" className="t-display text-head lg:col-span-6">
+          Ten case studies
+        </h2>
+        <div className="max-w-[56ch] space-y-4 lg:col-span-5 lg:col-start-8 lg:self-end">
+          <p>
+            Each one is written up like an incident report: the problem, what I did, the evidence, the result and
+            how it was measured, and the limitations.
+          </p>
+          <p className="text-muted">
+            Nine are university coursework or my final-year project; one is a personal build. Each page says which,
+            and links its repo where it is public.
+          </p>
+        </div>
       </div>
 
-      <Reveal className="mt-10 text-center">
-        <p className="font-mono text-2xs text-ink-muted">
-          Nine are university coursework or my final-year project; one is a
-          personal build. Each page says which, and links its repo where public.
-        </p>
-      </Reveal>
+      <div className="mt-14 space-y-6 [@media(min-width:1024px)_and_(min-height:860px)]:space-y-0">
+        {folders.map((study, i) => (
+          <Folder key={study.slug} index={i} title={study.title} aside={where(study)}>
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-[var(--gutter)]">
+              <div className="min-w-0 lg:col-span-7">
+                <Cover study={study} />
+              </div>
+              <div className="lg:col-span-4 lg:col-start-9">
+                <p className="text-small text-muted sm:hidden">{where(study)}</p>
+                <p className="mt-2 sm:mt-0">{study.summary}</p>
+                <dl className="mt-6 space-y-3">
+                  {study.metrics.slice(0, 3).map((m) => (
+                    <div key={m.label} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4">
+                      <dt>{m.label}</dt>
+                      <dd className="text-right font-bold tabular-nums">{m.value}</dd>
+                      {m.sub && <dd className="col-span-2 text-small text-muted">{m.sub}</dd>}
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <Link href={`/work/${study.slug}`} className="btn">
+                    Read the case study
+                  </Link>
+                  {study.repos?.length ? (
+                    <a href={study.repos[0]} target="_blank" rel="noopener noreferrer" className="link">
+                      Code on GitHub
+                    </a>
+                  ) : (
+                    study.repoNote && <span className="text-small text-muted">{study.repoNote}</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </Folder>
+        ))}
+
+        <Folder index={FOLDERS} title={`${rest.length} more case studies`}>
+          <ul className="grid gap-x-[var(--gutter)] gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            {rest.map((study) => (
+              <li key={study.slug}>
+                <Link href={`/work/${study.slug}`} className="link text-lead font-bold leading-tight">
+                  {study.title}
+                </Link>
+                <p className="mt-2">{study.tagline}</p>
+                <p className="mt-1 text-small text-muted">{where(study)}</p>
+              </li>
+            ))}
+          </ul>
+        </Folder>
+      </div>
     </section>
   );
 }

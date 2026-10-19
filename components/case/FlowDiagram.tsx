@@ -1,62 +1,35 @@
-import { ChevronRight } from "lucide-react";
-import type { FlowNode } from "@/lib/data";
-
-const kindStyle: Record<string, string> = {
-  in: "border-electric-accent/40 text-electric-accent",
-  core: "border-edge text-ink",
-  ai: "border-emerald-accent/50 text-emerald-accent shadow-glow-emerald",
-  out: "border-emerald-accent/40 text-emerald-accent",
-};
+export type FlowStep = { title: string; sub?: string; strong?: boolean };
 
 /**
- * Horizontal data-flow pipeline. Rendered statically (always visible — this is
- * flagship content, never gated behind JS): nodes wrap on small screens and the
- * chevron connectors rotate to point down when stacked.
+ * A left-to-right sequence of steps (a data flow or an attack path) that
+ * wraps on narrow screens. Rendered statically, so it is always visible. The
+ * one `strong` step takes the accent. Blocks use `--evi` for their tone
+ * (paper on the ground, ground inside a paper case file).
  */
-export function FlowDiagram({
-  title,
-  nodes,
-}: {
-  title: string;
-  nodes: FlowNode[];
-}) {
+export function FlowDiagram({ caption, steps }: { caption: string; steps: FlowStep[] }) {
   return (
-    <div className="panel p-6">
-      <h2 className="font-mono text-2xs uppercase tracking-wider2 text-ink-muted">
-        {title}
-      </h2>
-      <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        {nodes.map((n, i) => (
-          <div
-            key={n.id}
-            className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
-          >
+    <figure>
+      <ol className="flex flex-col sm:flex-row sm:flex-wrap sm:items-stretch sm:gap-y-3">
+        {steps.map((s, i) => (
+          <li key={s.title} className="flex flex-col sm:flex-row sm:items-stretch">
             <div
-              className={`relative min-w-[9rem] flex-1 rounded-xl border bg-void/40 px-4 py-3 ${kindStyle[n.kind ?? "core"]}`}
+              className={`px-4 py-3 sm:min-w-[8.5rem] sm:max-w-[13rem] ${
+                s.strong ? "bg-accent text-accent-ink" : "bg-[var(--evi,var(--paper))] text-ink"
+              }`}
             >
-              {n.kind === "ai" && (
-                <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-emerald-accent animate-pulse-dot" />
-              )}
-              {n.label.split("\n").map((line, j) => (
-                <div
-                  key={j}
-                  className={
-                    j === 0
-                      ? "font-display text-sm font-semibold"
-                      : "mt-0.5 font-mono text-2xs text-ink-muted"
-                  }
-                >
-                  {line}
-                </div>
-              ))}
+              <p className="font-semibold leading-snug">{s.title}</p>
+              {s.sub && <p className={`mt-1 text-small ${s.strong ? "" : "text-muted"}`}>{s.sub}</p>}
             </div>
-
-            {i < nodes.length - 1 && (
-              <ChevronRight className="mx-auto h-4 w-4 flex-none rotate-90 text-ink-muted sm:rotate-0" />
+            {i < steps.length - 1 && (
+              <span aria-hidden className="grid h-8 place-items-center text-lead text-muted sm:h-auto sm:w-8">
+                <span className="sm:hidden">↓</span>
+                <span className="max-sm:hidden">→</span>
+              </span>
             )}
-          </div>
+          </li>
         ))}
-      </div>
-    </div>
+      </ol>
+      <figcaption className="mt-4 text-small text-ink">{caption}</figcaption>
+    </figure>
   );
 }

@@ -150,6 +150,18 @@ export type DetailSection = { heading: string; body: string; bullets?: string[] 
 export type FlowNode = { id: string; label: string; kind?: "in" | "core" | "ai" | "out" };
 export type KillStage = { stage: string; label: string; detail: string; technique: string };
 
+// Evidence blocks for the case pages (and the home page's case files). Every
+// value comes from the case study's own data or its public repo; `source`
+// says which. In table cells, `backticks` mark literal indicators, test names
+// and file paths (set in the code face).
+export type Evidence = { caption: string; source: string } & (
+  | { kind: "image"; src: string; width: number; height: number; alt: string }
+  | { kind: "severity"; levels: { label: string; count: number }[] }
+  | { kind: "maturity"; target: string; domains: { name: string; params: { id: string; name: string; score: number; target: number }[] }[] }
+  | { kind: "table"; head: string[]; rows: string[][] }
+  | { kind: "code"; code: string }
+);
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -176,6 +188,9 @@ export type CaseStudy = {
   // optional visualisations
   architecture?: { title: string; nodes: FlowNode[] };
   killChain?: KillStage[];
+  evidence?: Evidence[];
+  // what the home page's case file shows: a diagram above, or the first evidence block
+  cover?: "architecture" | "killChain" | "evidence";
 };
 
 // Last content change, for the sitemap. Bump it (or a study's `updated`) when the copy changes.
@@ -192,7 +207,7 @@ export const caseStudies: CaseStudy[] = [
     accent: "emerald",
     icon: "ShieldCheck",
     featured: true,
-    repoNote: "Private repository · demo on request",
+    repoNote: "Private repository, demo on request",
     summary:
       "An air-gapped SIEM-Lite for small organisations: it automates deep packet inspection, pulls live threat intelligence, and grounds a local LLM in that evidence, so no telemetry leaves the building.",
     context:
@@ -260,6 +275,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "A working SIEM-Lite for small, resource-constrained teams that runs entirely on local hardware, from raw TShark packet inspection to ATT&CK-mapped reports written by a local model. Faculty-commended and recommended for publication. Roadmap: Redis-backed rate limiting, agentic RAG (AI-instructed re-scans of historical PCAPs) and scaling inference across more hardware.",
+    cover: "architecture",
     tools: ["React", "Flask", "PyShark", "Ollama", "SQLite", "Docker", "Leaflet"],
     tags: ["SOC Automation", "LLM / RAG", "Network Forensics", "Full-Stack"],
   },
@@ -330,6 +346,46 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "Two reports with IOC tables (host- and network-based indicators), prioritised remediation and detection logic you could implement, covering the loop from finding a weakness to detecting its use. The IOCs and detections are in the public repo.",
+    cover: "evidence",
+    evidence: [
+      {
+        kind: "severity",
+        caption: "Nessus Essentials findings on the lab host, by severity: 96 in total.",
+        source: "Nessus Essentials scan of 192.168.50.130, from the report.",
+        levels: [
+          { label: "Critical", count: 2 },
+          { label: "High", count: 15 },
+          { label: "Medium", count: 26 },
+          { label: "Low", count: 8 },
+          { label: "Info", count: 45 },
+        ],
+      },
+      {
+        kind: "table",
+        caption: "Indicators from the malware investigation. Lab samples, published as detection reference, not live threats.",
+        source: "IOCs.md in the public repo.",
+        head: ["Type", "Indicator", "Context"],
+        rows: [
+          ["Service name", "`IPRIP`", "Persistence service registered by the DLL"],
+          ["Display name", "`Intranet Network Awareness (INA+)`", "Masquerade string"],
+          ["Exports", "`Install`, `ServiceMain`, `UninstallService`", "Service-DLL exports"],
+          ["Process", "`svchost.exe` (`netsvcs` group)", "The DLL is loaded inside svchost"],
+          ["API sequence", "`URLDownloadToFileA` → `WinExec` → `ExitProcess`", "Downloader behaviour"],
+          ["API calls", "`OpenSCManagerA`, `CreateServiceA`", "Service installation"],
+          ["Obfuscation", "XOR key `0xFF`", "String-decode loop in the downloader"],
+          ["Vulnerable function", "`check_authentication()`", "strcpy into a 16-byte buffer"],
+          ["C2 URL", "`hxxp://practicalmalwareanalysis[.]com/serve.html`", "Lab C2 (defanged)"],
+        ],
+      },
+      {
+        kind: "code",
+        caption: "Detection logic for the persistence service and its C2 (pseudocode).",
+        source: "IOCs.md in the public repo.",
+        code: `alert if CreateServiceA(ServiceDll) path in USER_WRITABLE_DIRS
+alert if rundll32.exe loads DLL from (\\Users\\ | \\Temp\\ | \\AppData\\)
+alert if outbound HTTP to practicalmalwareanalysis[.]com`,
+      },
+    ],
     tools: ["Kali", "Nessus", "Metasploit", "IDA Pro", "GDB", "REMnux", "Wireshark"],
     tags: ["Penetration Testing", "Malware Analysis", "Reverse Engineering", "MITRE ATT&CK"],
     repos: ["https://github.com/WalBuk28/penetration-testing-malware-analysis"],
@@ -424,6 +480,21 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "An incident report aligned to NIST SP 800-82 and 800-61, with forensic memos, an attack tree, CARVER scoring and ATT&CK mapping across both matrices, turning raw packets into business risk and concrete controls.",
+    cover: "killChain",
+    evidence: [
+      {
+        kind: "table",
+        caption: "Where the chain could have been broken.",
+        source: "KILL-CHAIN.md in the public repo.",
+        head: ["Control", "Stage it breaks"],
+        rows: [
+          ["IT/OT network segmentation", "Pivot: the GIT server can no longer reach OT"],
+          ["MFA on RDP and remote access", "Pivot: stolen credentials are not enough"],
+          ["HMI session timeout and cookie binding", "Impact: the replayed JSESSIONID is rejected"],
+          ["Patching end-of-life hosts", "Reconnaissance and initial access: less to exploit"],
+        ],
+      },
+    ],
     tools: ["Wireshark", "Cisco Packet Tracer", "ATT&CK Navigator"],
     tags: ["Network Forensics", "ICS / SCADA", "Incident Response", "MITRE ATT&CK"],
     repos: ["https://github.com/WalBuk28/network-forensics-ics"],
@@ -480,6 +551,96 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "A standards-based picture of a case-study SME’s incident-response readiness with a prioritised roadmap to ENISA Basic, plus a worked example of turning a scenario intrusion into structured, shareable threat intelligence aligned to NIST SP 800-61.",
+    cover: "evidence",
+    evidence: [
+      {
+        kind: "maturity",
+        caption: "SIM3 parameters at or above ENISA Basic: 8 of 45.",
+        source: "MATURITY-ASSESSMENT.md in the public repo. Scale 0–4 (non-existent to optimising).",
+        target: "ENISA Basic",
+        domains: [
+          {
+            name: "Organisation",
+            params: [
+              { id: "O-1", name: "Mandate", score: 1, target: 3 },
+              { id: "O-2", name: "Constituency", score: 2, target: 3 },
+              { id: "O-3", name: "Authority", score: 1, target: 3 },
+              { id: "O-4", name: "Responsibility", score: 1, target: 3 },
+              { id: "O-5", name: "Service Description", score: 0, target: 3 },
+              { id: "O-6", name: "Public/Media Policy", score: 1, target: 2 },
+              { id: "O-7", name: "Service Level Description", score: 0, target: 3 },
+              { id: "O-8", name: "Incident Classification", score: 1, target: 2 },
+              { id: "O-9", name: "Participation in CSIRT Systems", score: 0, target: 3 },
+              { id: "O-10", name: "Organisational Framework", score: 1, target: 3 },
+              { id: "O-11", name: "Security Policy", score: 2, target: 2 },
+            ],
+          },
+          {
+            name: "Human",
+            params: [
+              { id: "H-1", name: "Code of Conduct / Ethics", score: 1, target: 2 },
+              { id: "H-2", name: "Staff Resilience", score: 1, target: 2 },
+              { id: "H-3", name: "Skillset Description", score: 0, target: 2 },
+              { id: "H-4", name: "Staff Development", score: 1, target: 2 },
+              { id: "H-5", name: "Technical Training", score: 1, target: 1 },
+              { id: "H-6", name: "Soft-Skills Training", score: 0, target: 1 },
+              { id: "H-7", name: "External Networking", score: 2, target: 2 },
+            ],
+          },
+          {
+            name: "Tools",
+            params: [
+              { id: "T-1", name: "IT Assets & Configurations", score: 1, target: 1 },
+              { id: "T-2", name: "Information Sources List", score: 1, target: 2 },
+              { id: "T-3", name: "Consolidated Messaging System(s)", score: 2, target: 1 },
+              { id: "T-4", name: "Incident Tracking System", score: 1, target: 2 },
+              { id: "T-5", name: "Resilient Voice Calls", score: 2, target: 2 },
+              { id: "T-6", name: "Resilient Messaging", score: 1, target: 2 },
+              { id: "T-7", name: "Resilient Internet Access", score: 2, target: 2 },
+              { id: "T-8", name: "Incident Prevention Toolset", score: 1, target: 2 },
+              { id: "T-9", name: "Incident Detection Toolset", score: 1, target: 2 },
+              { id: "T-10", name: "Incident Resolution Toolset", score: 1, target: 2 },
+            ],
+          },
+          {
+            name: "Process",
+            params: [
+              { id: "P-1", name: "Escalation to Governance Level", score: 1, target: 3 },
+              { id: "P-2", name: "Escalation to Press Function", score: 1, target: 2 },
+              { id: "P-3", name: "Escalation to Legal Function", score: 0, target: 2 },
+              { id: "P-4", name: "Incident Prevention Process", score: 1, target: 2 },
+              { id: "P-5", name: "Incident Detection Process", score: 1, target: 2 },
+              { id: "P-6", name: "Incident Resolution Process", score: 1, target: 2 },
+              { id: "P-7", name: "Specific Incident Processes", score: 0, target: 2 },
+              { id: "P-8", name: "Audit & Feedback Process", score: 1, target: 3 },
+              { id: "P-9", name: "Emergency Reachability Process", score: 1, target: 2 },
+              { id: "P-10", name: "Best-Practice Internet Presence", score: 2, target: 2 },
+              { id: "P-11", name: "Secure Information Handling", score: 1, target: 2 },
+              { id: "P-12", name: "Information Sources Process", score: 1, target: 2 },
+              { id: "P-13", name: "Outreach Process", score: 0, target: 2 },
+              { id: "P-14", name: "Governance Reporting Process", score: 1, target: 3 },
+              { id: "P-15", name: "Constituency Reporting Process", score: 1, target: 2 },
+              { id: "P-16", name: "Meeting Process", score: 1, target: 2 },
+              { id: "P-17", name: "Peer Collaboration Process", score: 0, target: 2 },
+            ],
+          },
+        ],
+      },
+      {
+        kind: "code",
+        caption: "The scenario intrusion as a STIX 2.1 object graph.",
+        source: "THREAT-INTEL-STIX.md in the public repo. A teaching scenario; the indicators are synthetic.",
+        code: `identity:WLG ──targets── threat-actor:UNK-EE
+                              │
+                              ├─uses→ attack-pattern:T1053.005 Scheduled Task
+                              ├─uses→ attack-pattern:T1078.001 Default/Local Accounts (svc-backup-old)
+                              ├─uses→ attack-pattern:T1052.001 Exfiltration over USB (physical)
+                              └─uses→ attack-pattern:T1071 Application-Layer C2
+                              │
+     indicator:c2-ip ──indicates→ threat-actor  ──▶ observed-data:netflow
+     indicator:sched-task ──indicates→ attack-pattern:T1053.005`,
+      },
+    ],
     tools: ["SIM3", "ENISA", "STIX 2.1", "MITRE ATT&CK", "NIST SP 800-61"],
     tags: ["Incident Response", "Threat Intelligence", "SIM3 / ENISA", "STIX"],
     repos: ["https://github.com/WalBuk28/incident-response-maturity-wlg"],
@@ -548,6 +709,23 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "An evaluation that treats ML as a security control rather than a leaderboard: it rejects a too-good result, chooses a threshold from what errors cost a SOC, and shows which model family survives poisoned training data.",
+    cover: "evidence",
+    evidence: [
+      {
+        kind: "table",
+        caption: "Six models on the clean, held-out test set (20% stratified split).",
+        source: "The results table in the public notebook.",
+        head: ["Model", "Accuracy", "False-positive rate", "False-negative rate"],
+        rows: [
+          ["Logistic Regression", "0.9991", "0.0011", "0.0007"],
+          ["Random Forest", "0.9996", "0.0005", "0.0003"],
+          ["XGBoost", "0.9999", "0.0002", "0.0001"],
+          ["LightGBM", "0.9999", "0.0002", "0.0000"],
+          ["CatBoost", "0.9998", "0.0004", "0.0001"],
+          ["MLP", "0.9997", "0.0003", "0.0002"],
+        ],
+      },
+    ],
     tools: ["Python", "scikit-learn", "XGBoost", "Jupyter"],
     tags: ["Machine Learning", "SOC Automation", "Phishing", "Adversarial ML"],
     repos: ["https://github.com/WalBuk28/ai-phishing-detection"],
@@ -622,6 +800,26 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "A business application that treats security as a first-class requirement, with a written OWASP self-assessment, a UK GDPR data-protection analysis and a passing test suite: secure development end to end, not just a working feature set.",
+    evidence: [
+      {
+        kind: "table",
+        caption: "OWASP Top 10 (2021): the control for each category and the test that checks it. Seven of the ten have an automated test.",
+        source: "SECURITY.md in the public repo.",
+        head: ["Category", "Control", "Test or evidence"],
+        rows: [
+          ["A01 Broken Access Control", "Server-side RBAC decorators; hiding the UI is not relied on", "`test_viewer_cannot_reach_new_shipment`, `test_clerk_cannot_delete`, `test_admin_can_delete`"],
+          ["A02 Cryptographic Failures", "Salted PBKDF2-HMAC-SHA256 password hashes; plaintext never stored", "`test_password_is_hashed_not_plaintext`"],
+          ["A03 Injection", "Parameterised queries only; allow-list input validation", "`test_sql_injection_in_login_does_not_bypass`, `test_sql_injection_does_not_drop_tables`"],
+          ["A04 Insecure Design", "One vague login error and a constant-time dummy-hash path", "`test_login_failure_is_vague`"],
+          ["A05 Security Misconfiguration", "Debug off; CSP, X-Frame-Options DENY, nosniff, Referrer-Policy", "`test_security_headers_present`"],
+          ["A06 Vulnerable Components", "A minimal dependency set, pinned in `requirements.txt`", "No test"],
+          ["A07 Authentication Failures", "Session cleared and rotated on login; HttpOnly, SameSite=Lax cookies; 2-hour lifetime", "In code: `app/auth.py`, `app/config.py`; no test"],
+          ["A08 Integrity Failures", "A per-session CSRF token, enforced centrally for every state-changing request", "`test_post_without_csrf_is_rejected`"],
+          ["A09 Logging and Monitoring", "Append-only audit log of logins and shipment changes", "In code: `app/models.py:add_audit`; no test"],
+          ["A10 SSRF", "The FX endpoint is fixed in config, HTTPS only, with a short timeout and a fallback", "`test_fx.py`"],
+        ],
+      },
+    ],
     tools: ["Python", "Flask", "SQLite", "requests"],
     tags: ["Secure Coding", "Web App", "OWASP", "RBAC"],
     repos: ["https://github.com/WalBuk28/freightdesk"],
