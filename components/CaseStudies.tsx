@@ -4,17 +4,11 @@ import { caseStudies, type CaseStudy } from "@/lib/data";
 import { EvidenceBlock } from "./evidence/Evidence";
 import { FlowDiagram } from "./case/FlowDiagram";
 import { architectureSteps, killChainSteps } from "./case/steps";
+import { contextLine } from "./case/context";
 
 // The first five (the order Waleed approved) are case files of their own;
 // the rest share the last folder.
 const FOLDERS = 5;
-
-// "Offensive security" → "offensive security", but "SOC platform" and "OT/ICS" keep their capitals
-const lowerFirst = (p: string) => (/^[A-Z][a-z]/.test(p) ? p.charAt(0).toLowerCase() + p.slice(1) : p);
-
-/** "Coursework (CSEC2003D) · Offensive security" → "Coursework (CSEC2003D), offensive security, 2025–26" */
-const where = (c: CaseStudy) =>
-  [c.category.split(" · ").map((p, i) => (i ? lowerFirst(p) : p)).join(", "), c.year].filter(Boolean).join(", ");
 
 function Cover({ study }: { study: CaseStudy }) {
   if (study.cover === "architecture" && study.architecture)
@@ -72,13 +66,13 @@ export function CaseStudies() {
 
       <div className="mt-14 space-y-6 [@media(min-width:1024px)_and_(min-height:860px)]:space-y-0">
         {folders.map((study, i) => (
-          <Folder key={study.slug} index={i} title={study.title} aside={where(study)}>
+          <Folder key={study.slug} index={i} title={study.title} aside={contextLine(study)}>
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-[var(--gutter)]">
               <div className="min-w-0 lg:col-span-7">
                 <Cover study={study} />
               </div>
               <div className="lg:col-span-4 lg:col-start-9">
-                <p className="text-small text-muted sm:hidden">{where(study)}</p>
+                <p className="text-small text-muted sm:hidden">{contextLine(study)}</p>
                 <p className="mt-2 sm:mt-0">{study.summary}</p>
                 <dl className="mt-6 space-y-3">
                   {study.metrics.slice(0, 3).map((m) => (
@@ -114,7 +108,7 @@ export function CaseStudies() {
                   {study.title}
                 </Link>
                 <p className="mt-2">{study.tagline}</p>
-                <p className="mt-1 text-small text-muted">{where(study)}</p>
+                <p className="mt-1 text-small text-muted">{contextLine(study)}</p>
               </li>
             ))}
           </ul>
