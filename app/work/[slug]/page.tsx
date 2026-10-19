@@ -84,7 +84,8 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             <p className="mt-8 w-fit bg-paper px-5 pb-2 pt-3 text-small sm:px-7 sm:[clip-path:polygon(0_100%,0.75rem_0,calc(100%-0.75rem)_0,100%_100%)]">
               {contextLine(study)}
             </p>
-            <div className="bg-paper px-5 pb-10 pt-8 sm:px-10 sm:pb-14 sm:pt-10 lg:px-14">
+            <div className="grid gap-x-[var(--gutter)] gap-y-8 bg-paper px-5 pb-10 pt-8 sm:px-10 sm:pb-14 sm:pt-10 lg:grid-cols-12 lg:px-14">
+              <div className="lg:col-span-7">
               <h1 className="t-display max-w-[20ch] text-head">{study.title}</h1>
               <p className="mt-6 max-w-[44ch] text-lead">{study.tagline}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -104,6 +105,11 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                     <p className="text-muted">{study.repoNote}</p>
                   </>
                 )}
+              </div>
+              </div>
+              <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
+                <h2 className="text-small text-muted">Summary</h2>
+                <p className="mt-2">{study.summary}</p>
               </div>
             </div>
           </header>

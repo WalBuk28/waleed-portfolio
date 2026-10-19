@@ -98,7 +98,7 @@ function MaturityGrid({ domains, target }: { domains: Domain[]; target: string }
         <span className="inline-block h-3.5 w-3.5 bg-accent" /> at or above {target}
       </p>
       <details className="mt-4 text-small">
-        <summary className="link cursor-pointer font-semibold">All {domains.reduce((n, d) => n + d.params.length, 0)} scores</summary>
+        <summary className="w-fit cursor-pointer py-1 font-semibold underline underline-offset-[0.18em]">All {domains.reduce((n, d) => n + d.params.length, 0)} scores</summary>
         <EvidenceTable
           head={["Parameter", "Score", target]}
           rows={domains.flatMap((d) => d.params.map((p) => [`${p.id} ${p.name}`, String(p.score), String(p.target)]))}

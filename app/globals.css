@@ -179,8 +179,11 @@
     vertical-align: bottom;
   }
 
-  /* Text links: underlined so they never rely on colour alone. */
+  /* Text links: underlined so they never rely on colour alone, and at
+     least 24px tall as a target (WCAG 2.2 target size). */
   .link {
+    display: inline-block;
+    min-height: 1.5rem;
     text-decoration-line: underline;
     text-underline-offset: 0.18em;
     text-decoration-thickness: 0.07em;
