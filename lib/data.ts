@@ -65,12 +65,11 @@ export const threatFeed: { type: string; value: string; sev: "crit" | "warn" | "
 ];
 
 // ── Skills: no self-ratings. Each group names the case studies that show it. ──
-export type SkillGroup = { title: string; icon: string; skills: string[]; evidence: string[] };
+export type SkillGroup = { title: string; skills: string[]; evidence: string[] };
 
 export const skillGroups: SkillGroup[] = [
   {
     title: "Threat intel & SOC",
-    icon: "Radar",
     evidence: ["walsec-atioc-hub", "incident-response-maturity", "network-forensics"],
     skills: [
       "MITRE ATT&CK (Enterprise + ICS)",
@@ -84,7 +83,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Offensive & forensics",
-    icon: "Bug",
     evidence: ["pentest-malware", "network-forensics"],
     skills: [
       "Penetration Testing (black-box)",
@@ -98,7 +96,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Networking & ICS",
-    icon: "Network",
     evidence: ["network-forensics"],
     skills: [
       "Packet Analysis & DPI",
@@ -111,7 +108,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Software & AI",
-    icon: "Code2",
     evidence: ["walsec-atioc-hub", "ai-phishing-detection", "secure-password-manager", "contrust-os"],
     skills: [
       "Python: Flask, PyShark, scikit-learn",
@@ -125,7 +121,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Secure development",
-    icon: "ShieldCheck",
     evidence: ["secure-scripting", "secure-password-manager", "software-development"],
     skills: [
       "OWASP Top 10 self-testing",
@@ -138,7 +133,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Cryptography",
-    icon: "KeyRound",
     evidence: ["cryptography", "secure-password-manager", "pentest-malware"],
     skills: [
       "AES-256-GCM, HMAC-SHA256",
@@ -174,8 +168,6 @@ export type CaseStudy = {
   tagline: string;
   category: string;
   year?: string;
-  accent: "emerald" | "electric";
-  icon: string;
   featured?: boolean;
   summary: string;
   context: string;
@@ -210,8 +202,6 @@ export const caseStudies: CaseStudy[] = [
     tagline: "A privacy-first SIEM-Lite that fuses network forensics with local LLMs",
     category: "Final-year project (CTEC3451D) · SOC platform",
     year: "2025–26",
-    accent: "emerald",
-    icon: "ShieldCheck",
     featured: true,
     repoNote: "Private repository, demo on request",
     summary:
@@ -293,8 +283,6 @@ export const caseStudies: CaseStudy[] = [
     tagline: "Black-box pentest + multi-sample malware reverse engineering",
     category: "Coursework (CSEC2003D) · Offensive security",
     year: "2025–26",
-    accent: "electric",
-    icon: "Bug",
     featured: true,
     summary:
       "A black-box penetration test of a legacy lab host (96 Nessus findings) paired with reverse engineering of a weaponised PDF, a service DLL and a downloader, mapped to MITRE ATT&CK with detections.",
@@ -404,8 +392,6 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
     tagline: "Reconstructing a multi-stage SCADA attack from packets",
     category: "Coursework (CSEC3002) · Digital forensics · OT/ICS",
     year: "2025",
-    accent: "emerald",
-    icon: "Network",
     featured: true,
     summary:
       "A Wireshark reconstruction of a four-stage attack that pivoted from a public web server into a water-treatment OT network, scored with a CARVER matrix and mapped to MITRE ATT&CK for Enterprise and ICS.",
@@ -513,8 +499,6 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
     tagline: "A SIM3 maturity assessment and STIX threat-intel structuring for a logistics SME",
     category: "Coursework (CSEC2002D) · Incident response · Threat intelligence",
     year: "2025–26",
-    accent: "electric",
-    icon: "ShieldAlert",
     summary:
       "A SIM3 v2 incident-response maturity assessment of a case-study logistics company (45 parameters across four domains, benchmarked against ENISA Basic), paired with STIX 2.1 structuring of a scenario intrusion and a NIST SP 800-61 lifecycle response.",
     context:
@@ -659,8 +643,6 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
     tagline: "Phishing detection on 235,795 URLs, with a leakage fix, a SOC cost model and a poisoning test",
     category: "Coursework (CSEC3004) · Machine learning",
     year: "2025",
-    accent: "electric",
-    icon: "BrainCircuit",
     summary:
       "Six supervised models classifying phishing on the PhiUSIIL dataset (235,795 URLs, using URL and page features). I found and removed two leaky features, picked a decision threshold from a SOC cost model, and tested how the models hold up when training labels are poisoned.",
     context:
@@ -732,8 +714,6 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
     tagline: "A hardened Flask logistics portal with live FX, RBAC and a full security self-assessment",
     category: "Coursework (CSEC2001D) · Secure web app",
     year: "2025–26",
-    accent: "emerald",
-    icon: "Boxes",
     summary:
       "A database-backed logistics web app built security-first: parameterised SQL, role-based access control, per-session CSRF tokens, hardened headers and a live FX web service, with 17 automated tests and an OWASP Top 10 self-assessment.",
     context:
@@ -826,8 +806,6 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
     tagline: "An AES-256-GCM credential vault in modern C++ built on real OpenSSL crypto",
     category: "Coursework (CSEC1003D) · Secure C++",
     year: "2025–26",
-    accent: "electric",
-    icon: "Lock",
     summary:
       "A command-line password manager in modern C++17 that stores credentials in a single vault file encrypted and authenticated with AES-256-GCM, unlocked by a master password that is never written to disk, using OpenSSL’s EVP API rather than a hand-rolled cipher.",
     context:
@@ -888,8 +866,6 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
     tagline: "Cipher design, RSA cryptanalysis and protocol attack simulation",
     category: "Coursework · Applied cryptography",
     year: "2025",
-    accent: "emerald",
-    icon: "KeyRound",
     summary:
       "Industrial-cryptography work spanning a custom modified-Affine cipher, a ciphertext-only RSA common-modulus attack, and replay / impersonation attacks against Needham-Schroeder and Diffie-Hellman variants — each with a mathematical justification and concrete mitigations.",
     context:
@@ -943,8 +919,6 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
     tagline: "Two small Python builds that show security thinking, not just working code",
     category: "Coursework (CSEC1003D) · Secure coding",
     year: "2025–26",
-    accent: "emerald",
-    icon: "Code2",
     summary:
       "Two focused Python projects that demonstrate secure-by-design engineering: a calculator that evaluates expressions without ever calling eval, and an object-oriented card game with a tamper-evident, HMAC-signed results log — each fully unit-tested.",
     context:
@@ -997,8 +971,6 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
     title: "Construct OS",
     tagline: "Truck and cargo tracking for a friend's transport business",
     category: "Personal build · Web app",
-    accent: "electric",
-    icon: "Truck",
     summary:
       "A web app I built to help a friend run their transportation business: it tracks the trucks and what is inside them, and relays that information to management in a simple way.",
     context:

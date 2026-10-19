@@ -1,24 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  Search,
-  CornerDownLeft,
-  ArrowRight,
-  Mail,
-  Github,
-  Linkedin,
-} from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { caseStudies, navLinks, profile } from "@/lib/data";
-import { Icon } from "@/lib/icons";
 
 type Item = {
   id: string;
   label: string;
   hint: string;
-  icon?: string;
   action: () => void;
   keywords: string;
 };
@@ -33,7 +22,6 @@ export function CommandPalette({
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const go = (fn: () => void) => {
     setOpen(false);
@@ -61,9 +49,8 @@ export function CommandPalette({
         id: `work-${c.slug}`,
         label: c.title,
         hint: "Case study",
-        icon: c.icon,
         action: () => router.push(`/work/${c.slug}`),
-        keywords: (c.title + " " + c.tags.join(" ")).toLowerCase(),
+        keywords: [c.title, c.slug, c.category, ...c.tags].join(" ").toLowerCase(),
       })),
       {
         id: "email",
@@ -76,7 +63,7 @@ export function CommandPalette({
       },
       {
         id: "github",
-        label: "GitHub — @WalBuk28",
+        label: `GitHub: ${profile.handle}`,
         hint: "External",
         action: () => window.open(profile.github, "_blank"),
         keywords: "github code repo source",
@@ -115,10 +102,10 @@ export function CommandPalette({
   useEffect(() => {
     if (open) {
       setActive(0);
-      setTimeout(() => inputRef.current?.focus(), 20);
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
+      setQuery(""); // a closed palette forgets its query, however it was closed
     }
     return () => {
       document.body.style.overflow = "";
@@ -141,103 +128,51 @@ export function CommandPalette({
     }
   };
 
-  const iconFor = {
-    Contact: <Mail className="h-4 w-4" />,
-    External: <Github className="h-4 w-4" />,
-  } as Record<string, React.ReactNode>;
+  if (!open) return null;
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]"
-          onClick={() => setOpen(false)}
-        >
-          <div className="absolute inset-0 bg-void/70 backdrop-blur-sm" />
-          <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.18 }}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={onListKey}
-            className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-edge bg-surface shadow-2xl"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Command palette"
-          >
-            {/* input */}
-            <div className="flex items-center gap-3 border-b border-edge px-4">
-              <Search className="h-4 w-4 flex-none text-ink-muted" />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jump to a section, project or contact…"
-                className="w-full bg-transparent py-4 text-sm text-ink outline-none placeholder:text-ink-muted"
-                aria-label="Search"
-              />
-              <kbd className="hidden flex-none rounded border border-edge bg-raised px-1.5 py-0.5 font-mono text-2xs text-ink-muted sm:block">
-                ESC
-              </kbd>
-            </div>
+    <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]" onClick={() => setOpen(false)}>
+      <div className="absolute inset-0 bg-ground/80" />
+      <div
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={onListKey}
+        className="relative w-full max-w-lg bg-paper"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search the site"
+      >
+        <input
+          autoFocus
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Jump to a section, case study or contact"
+          className="w-full bg-ground px-5 py-4 text-ink outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent"
+          aria-label="Search"
+        />
 
-            {/* results */}
-            <ul className="max-h-[52vh] overflow-y-auto p-2">
-              {filtered.length === 0 && (
-                <li className="px-3 py-8 text-center font-mono text-xs text-ink-muted">
-                  No matches for “{query}”
-                </li>
-              )}
-              {filtered.map((it, i) => (
-                <li key={it.id}>
-                  <button
-                    onMouseEnter={() => setActive(i)}
-                    onClick={() => go(it.action)}
-                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
-                      active === i ? "bg-raised" : "hover:bg-raised/60"
-                    }`}
-                  >
-                    <span
-                      className={`grid h-8 w-8 flex-none place-items-center rounded-lg border border-edge ${
-                        active === i
-                          ? "bg-emerald-accent/10 text-emerald-accent"
-                          : "bg-void/40 text-ink-muted"
-                      }`}
-                    >
-                      {it.icon ? (
-                        <Icon name={it.icon} className="h-4 w-4" />
-                      ) : (
-                        iconFor[it.hint] ?? <ArrowRight className="h-4 w-4" />
-                      )}
-                    </span>
-                    <span className="flex-1 text-sm text-ink">{it.label}</span>
-                    <span className="font-mono text-2xs text-ink-muted">
-                      {it.hint}
-                    </span>
-                    {active === i && (
-                      <CornerDownLeft className="h-3.5 w-3.5 text-emerald-accent" />
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
+        <ul className="max-h-[52vh] overflow-y-auto p-2">
+          {filtered.length === 0 && <li className="px-3 py-8 text-center text-muted">No matches for “{query}”</li>}
+          {filtered.map((it, i) => (
+            <li key={it.id}>
+              <button
+                onMouseEnter={() => setActive(i)}
+                onClick={() => go(it.action)}
+                className={`flex min-h-[2.75rem] w-full items-baseline justify-between gap-4 px-3 py-2 text-left ${
+                  active === i ? "bg-ground" : ""
+                }`}
+              >
+                <span className={active === i ? "font-semibold" : ""}>{it.label}</span>
+                <span className="flex-none text-small text-muted">{it.hint}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
 
-            <div className="flex items-center justify-between border-t border-edge px-4 py-2.5 font-mono text-2xs text-ink-muted">
-              <span className="flex items-center gap-1.5">
-                <Linkedin className="h-3 w-3" /> {profile.fullName}
-              </span>
-              <span className="hidden gap-3 sm:flex">
-                <span>↑↓ navigate</span>
-                <span>↵ select</span>
-              </span>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        <p className="flex justify-between gap-4 px-5 pb-4 pt-2 text-small text-muted">
+          <span>Arrow keys to move, Enter to open</span>
+          <span>Esc to close</span>
+        </p>
+      </div>
+    </div>
   );
 }
