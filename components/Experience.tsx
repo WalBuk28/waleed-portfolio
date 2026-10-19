@@ -1,127 +1,102 @@
-"use client";
+import { certifications, education, experience, profile } from "@/lib/data";
+import { Scallops } from "./ui/Scallops";
 
-import { Briefcase, GraduationCap, Award } from "lucide-react";
-import {
-  experience,
-  certifications,
-  education,
-} from "@/lib/data";
-import { SectionHeading } from "./ui/SectionHeading";
-import { Reveal, RevealGroup, RevealItem } from "./ui/Reveal";
+// "Telstra (cyber security): responded to …" → ["Telstra (cyber security)", "Responded to …"]
+const splitPoint = (p: string) => {
+  const i = p.indexOf(": ");
+  return i < 0 ? [p, ""] : [p.slice(0, i), p.charAt(i + 2).toUpperCase() + p.slice(i + 3)];
+};
 
-export function Experience() {
+function Row({ name, value, children }: { name: string; value?: string; children?: React.ReactNode }) {
   return (
-    <section id="experience" className="section scroll-mt-24 py-24">
-      <SectionHeading
-        eyebrow="Track record"
-        title="Experience & credentials"
-        intro="A cyber security internship, virtual job simulations labelled as such, a First Class degree and the certifications I hold or am working towards."
-      />
+    <li className="grid gap-x-6 sm:grid-cols-[minmax(0,1fr)_auto]">
+      <span className="font-semibold">{name}</span>
+      {value && <span className="tabular-nums sm:text-right">{value}</span>}
+      {children && <div className="mt-1 text-small text-muted sm:col-span-2">{children}</div>}
+    </li>
+  );
+}
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
-        {/* Timeline */}
-        <div>
-          <div className="mb-6 flex items-center gap-2 font-mono text-2xs uppercase tracking-wider2 text-ink-muted">
-            <Briefcase className="h-3.5 w-3.5 text-emerald-accent" />
-            Experience
-          </div>
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h3 className="text-center text-lead font-bold">{title}</h3>
+      <ul className="mt-6 space-y-5">{children}</ul>
+    </div>
+  );
+}
 
-          <RevealGroup className="relative space-y-6 border-l border-edge pl-6">
-            {experience.map((job) => (
-              <RevealItem key={job.company + job.role}>
-                <div className="relative">
-                  {/* node */}
-                  <span className="absolute -left-[31px] top-1.5 grid h-4 w-4 place-items-center rounded-full border border-emerald-accent/40 bg-base">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-accent" />
-                  </span>
-
-                  <div className="panel p-5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <h3 className="font-display text-base font-semibold text-ink">
-                        {job.role}
-                      </h3>
-                      <span className="font-mono text-2xs text-ink-muted">
-                        {job.period}
-                      </span>
-                    </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-secondary">
-                      <span className="text-emerald-accent">{job.company}</span>
-                      <span className="text-ink-muted">·</span>
-                      <span className="text-ink-muted">{job.location}</span>
-                      <span className="chip ml-1">{job.kind}</span>
-                    </div>
-                    <ul className="mt-3 space-y-1.5">
-                      {job.points.map((p) => (
-                        <li
-                          key={p}
-                          className="flex gap-2 text-sm leading-relaxed text-ink-secondary"
-                        >
-                          <span className="mt-2 h-1 w-1 flex-none rounded-full bg-electric-accent" />
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+/**
+ * Experience and credentials as one printed sheet, set like a card: groups
+ * centred, names left, dates right in tabular figures. The internship is the
+ * only employment; the Forage simulations are labelled as simulations.
+ */
+export function Experience() {
+  const [job, sims] = experience;
+  return (
+    <section id="experience" aria-labelledby="experience-title" className="wrap pt-24 sm:pt-40">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-[var(--gutter)]">
+        <div className="lg:col-span-5 lg:self-start lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+          <h2 id="experience-title" className="t-display text-head">
+            Experience and credentials
+          </h2>
+          <p className="mt-8 max-w-[44ch]">
+            A cyber security internship, virtual job simulations labelled as such, a First Class degree and the
+            certifications I hold or am working towards.
+          </p>
         </div>
 
-        {/* Education + certs */}
-        <div className="space-y-8">
-          <Reveal>
-            <div className="mb-6 flex items-center gap-2 font-mono text-2xs uppercase tracking-wider2 text-ink-muted">
-              <GraduationCap className="h-3.5 w-3.5 text-electric-accent" />
-              Education
-            </div>
-            <div className="panel p-5">
-              <h3 className="font-display text-base font-semibold text-ink">
-                {education.degree}
-              </h3>
-              <p className="mt-1 text-sm text-electric-accent">
-                {education.school}
-              </p>
-              <p className="mt-2 text-sm text-ink-secondary">
-                {education.result}, awarded {education.awarded}
-              </p>
-              <p className="mt-1 font-mono text-2xs text-ink-muted">
-                {education.period}
-              </p>
-            </div>
-          </Reveal>
+        <div className="text-paper lg:col-span-6 lg:col-start-7">
+          <Scallops count={8} />
+          <div className="-my-px space-y-14 bg-paper px-6 py-12 text-ink sm:px-14 sm:py-14">
+            <Group title="Experience">
+              <Row name={`${job.role}, ${job.company}`} value={job.period.replace(" 2025 – ", "–")}>
+                <p>{job.location}</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {job.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </Row>
+            </Group>
 
-          <Reveal delay={0.05}>
-            <div className="mb-6 flex items-center gap-2 font-mono text-2xs uppercase tracking-wider2 text-ink-muted">
-              <Award className="h-3.5 w-3.5 text-emerald-accent" />
-              Certifications
-            </div>
-            <div className="space-y-2.5">
+            <Group title={`${sims.role}, ${sims.period}`}>
+              {sims.points.map((p) => {
+                const [name, what] = splitPoint(p);
+                return (
+                  <Row key={name} name={name}>
+                    {what}
+                  </Row>
+                );
+              })}
+              <li className="text-small text-muted">
+                {sims.location}. {sims.kind}.
+              </li>
+            </Group>
+
+            <Group title="Education">
+              <Row name={education.degree} value={education.period}>
+                <p>
+                  {education.result}, awarded {education.awarded}. {education.school}.
+                </p>
+              </Row>
+            </Group>
+
+            <Group title="Certifications">
               {certifications.map((c) => (
-                <div
-                  key={c.name}
-                  className="panel p-4 transition-colors hover:border-emerald-accent/30"
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h4 className="text-sm font-semibold text-ink">{c.name}</h4>
-                    {c.date && (
-                      <span className="whitespace-nowrap font-mono text-2xs text-ink-muted">
-                        {c.date}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-xs text-emerald-accent">
-                    {c.issuer}
-                  </p>
-                  {c.detail && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                      {c.detail}
-                    </p>
-                  )}
-                </div>
+                <Row key={c.name} name={`${c.issuer} ${c.name}`} value={c.date}>
+                  {c.detail}
+                </Row>
               ))}
-            </div>
-          </Reveal>
+            </Group>
+
+            <p className="text-center">
+              Based in {profile.location}
+              <br />
+              {profile.availability}
+            </p>
+          </div>
+          <Scallops count={8} flip />
         </div>
       </div>
     </section>

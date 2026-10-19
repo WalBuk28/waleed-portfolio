@@ -22,8 +22,14 @@ export const profile = {
   site: "https://walsec.com",
   cv: "/Muhammad_Waleed_CV.pdf",
   availability: "Open to SOC Analyst and blue-team roles",
-  summary:
-    "BSc (Hons) Cyber Security, First Class Honours, from De Montfort University, studied at DMU Dubai. I work on threat intelligence, network forensics and SOC automation, and I write the software to back it up: an offline SIEM-Lite with a local LLM, an ML phishing detector and C++ security tooling. My industry experience is a cyber security internship at Receptive Tech Communications (Lahore, 2025), where I tuned SIEM correlation rules and alert thresholds, ran vulnerability scans and drafted playbooks. I've also completed virtual job simulations (Forage) with Telstra, Mastercard and Deloitte.",
+  // The About letter: the approved summary and About lines, in the first person.
+  letter: [
+    "I have a BSc (Hons) in Cyber Security with First Class Honours from De Montfort University, studied at DMU Dubai.",
+    "I work on threat intelligence, network forensics and SOC automation, and I write the software to back it up: an offline SIEM-Lite with a local LLM, an ML phishing detector and C++ security tooling.",
+    "I read the wire and the logs first: packets, IOCs and behaviour mapped to MITRE ATT&CK before I touch a tool. Every finding I write up comes with a fix: detection logic, hardening steps and controls a team can act on.",
+    "My industry experience is a cyber security internship at Receptive Tech Communications (Lahore, 2025), where I tuned SIEM correlation rules and alert thresholds, ran vulnerability scans and drafted playbooks. I've also completed virtual job simulations (Forage) with Telstra, Mastercard and Deloitte.",
+    "I'm looking for SOC Analyst and blue-team roles, mainly in the UAE.",
+  ],
   // Each label says what the value is and how it was counted.
   stats: [
     { value: "First Class", label: "Honours · BSc Cyber Security, DMU, 2026" },
@@ -73,7 +79,7 @@ export const skillGroups: SkillGroup[] = [
       "Wazuh / EDR",
       "Log analysis",
       "Incident response (NIST SP 800-61)",
-      "Threat feeds — ThreatFox · URLhaus",
+      "Threat feeds: ThreatFox, URLhaus",
     ],
   },
   {
@@ -85,7 +91,7 @@ export const skillGroups: SkillGroup[] = [
       "Nessus / Nmap / Metasploit",
       "Burp Suite",
       "Malware Analysis (static + dynamic)",
-      "Reverse Engineering — IDA · GDB · REMnux",
+      "Reverse Engineering: IDA, GDB, REMnux",
       "Wireshark / TShark / PyShark",
       "testssl.sh / OpenSSL",
     ],
@@ -108,12 +114,12 @@ export const skillGroups: SkillGroup[] = [
     icon: "Code2",
     evidence: ["walsec-atioc-hub", "ai-phishing-detection", "secure-password-manager", "contrust-os"],
     skills: [
-      "Python — Flask · PyShark · scikit-learn",
+      "Python: Flask, PyShark, scikit-learn",
       "C++",
       "React / Next.js",
-      "Local LLMs — Ollama · Qwen · DeepSeek",
+      "Local LLMs: Ollama, Qwen, DeepSeek",
       "RAG + BGE-M3 embeddings",
-      "ML — XGBoost · Random Forest · MLP",
+      "ML: XGBoost, Random Forest, MLP",
       "SQL / SQLite",
     ],
   },
@@ -123,10 +129,10 @@ export const skillGroups: SkillGroup[] = [
     evidence: ["secure-scripting", "secure-password-manager", "software-development"],
     skills: [
       "OWASP Top 10 self-testing",
-      "RBAC · CSRF tokens · CSP",
-      "JWT · bcrypt · PBKDF2",
+      "RBAC, CSRF tokens, CSP",
+      "JWT, bcrypt, PBKDF2",
       "Parameterised SQL",
-      "Unit tests — unittest · CTest",
+      "Unit tests: unittest, CTest",
       "UK GDPR analysis",
     ],
   },
@@ -135,7 +141,7 @@ export const skillGroups: SkillGroup[] = [
     icon: "KeyRound",
     evidence: ["cryptography", "secure-password-manager", "pentest-malware"],
     skills: [
-      "AES-256-GCM · HMAC-SHA256",
+      "AES-256-GCM, HMAC-SHA256",
       "RSA and cryptanalysis",
       "Key-exchange protocols",
       "Symmetric and public-key crypto",
@@ -1087,7 +1093,7 @@ export const certifications: Certification[] = [
     detail: "AI Foundations + OCI Foundations Associate",
   },
   {
-    name: "AI Fluency · Claude 101",
+    name: "AI Fluency and Claude 101",
     issuer: "Anthropic",
   },
   {

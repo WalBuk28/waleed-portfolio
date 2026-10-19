@@ -1,22 +1,12 @@
 import Link from "next/link";
-import { profile, education } from "@/lib/data";
+import { profile } from "@/lib/data";
 import { WalSecMark } from "./brand/WalSecMark";
-
-/** Twelve semicircular scallops (six on a phone) along the top edge of the card. */
-function Scallops({ count, className }: { count: number; className?: string }) {
-  const w = count * 100;
-  let d = "M0,50";
-  for (let i = 0; i < count; i++) d += ` A50,50 0 0 1 ${(i + 1) * 100},50`;
-  return (
-    <svg viewBox={`0 0 ${w} 50`} className={`block h-auto w-full ${className ?? ""}`} aria-hidden focusable="false">
-      <path d={`${d} Z`} fill="currentColor" />
-    </svg>
-  );
-}
+import { Scallops } from "./ui/Scallops";
 
 /**
- * The back of the card the home page opens with: the name returns, the
- * address block holds every way to reach him, the mark is the stamp.
+ * Contact, set as the back of the card the home page opens with: a short
+ * message and one action on the left, the address block with every way to
+ * reach him on the right, the mark as the stamp, the imprint at the foot.
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -28,7 +18,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="wrap pb-[var(--margin)] pt-24 sm:pt-32">
+    <footer id="contact" aria-labelledby="contact-title" className="wrap pb-[var(--margin)] pt-24 sm:pt-40">
       <div className="mx-auto max-w-[1376px] text-field">
         <Scallops count={12} className="hidden sm:block" />
         <Scallops count={6} className="sm:hidden" />
@@ -36,10 +26,13 @@ export function Footer() {
       <div className="mx-auto -mt-px max-w-[1376px] bg-field px-6 pb-8 pt-6 text-field-ink sm:px-12 sm:pb-10 sm:pt-8">
         <div className="grid gap-12 md:grid-cols-2">
           <div>
-            <p className="t-display text-head">{profile.name}</p>
-            <p className="mt-6 max-w-[34ch] text-body">
-              {profile.role} in Dubai. {education.degree}, {education.result}.
-            </p>
+            <h2 id="contact-title" className="t-display text-head">
+              Contact
+            </h2>
+            <p className="mt-6 max-w-[34ch]">Write to me about SOC Analyst and blue-team roles in the UAE.</p>
+            <a href={`mailto:${profile.email}`} className="btn-ink mt-8">
+              Email me
+            </a>
           </div>
 
           <div className="relative md:pr-28">
