@@ -11,14 +11,8 @@ export const profile = {
   cvName: "Muhammad Waleed",
   role: "SOC Analyst",
   handle: "WalBuk28",
-  // Rotating words for the hero headline
-  rotatingRoles: [
-    "Threat Intelligence",
-    "Network Forensics",
-    "SOC Automation",
-    "Secure Software",
-    "Applied AI Defence",
-  ],
+  // The hero's supporting sentence (the strongest line of the old tagline)
+  pitch: "I turn raw packets, malware and threat feeds into decisions a SOC can act on.",
   tagline:
     "I build the bridge between deep network forensics and intelligent automation — turning raw packets, malware and threat feeds into decisions a SOC can act on.",
   location: "Dubai, United Arab Emirates",
