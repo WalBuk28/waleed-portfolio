@@ -1,0 +1,16 @@
+/* WalSecMark `lockIn`: pieces slide home along their lattice normals */
+.mark-lock polygon {
+  animation: markLock 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--ld, 0ms) + 0.15s);
+}
+@keyframes markLock {
+  from {
+    opacity: 0;
+    transform: translate(var(--lx, 0), var(--ly, 0));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark-lock polygon {
+    animation: none;
+  }
+}

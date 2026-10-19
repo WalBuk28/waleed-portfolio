@@ -121,7 +121,7 @@ export function SkillsVortex() {
           <div>
             <div className="mb-2 flex items-start justify-between gap-3">
               <div>
-                <p className="eyebrow mb-1">DOMAIN // {String(selected + 1).padStart(2, "0")}</p>
+                <p className="j-eyebrow mb-1">DOMAIN // {String(selected + 1).padStart(2, "0")}</p>
                 <h3 className="font-display text-base font-bold text-ink">{vortexNodes[selected].title}</h3>
               </div>
               <button

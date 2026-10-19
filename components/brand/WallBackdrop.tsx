@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import "./backdrop.css";
 import { useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { PIECE_IDS, PIECES, VIEWBOX, WALL, pointsAttr, type PieceId } from "./wall";
 import {
@@ -17,7 +18,7 @@ import {
 } from "./choreography";
 
 // Hairline brightness: calm when the shield is locked, brighter while active
-// (rest values match the --wall-stroke defaults in globals.css). Quantised so
+// (rest values match the --wall-stroke defaults in backdrop.css). Quantised so
 // the (repainting) change happens in a handful of steps.
 const STROKE = { rest: 0.52, active: 0.68 };
 const STROKE_COMPACT = { rest: 0.42, active: 0.56 };

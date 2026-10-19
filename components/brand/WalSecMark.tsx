@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
+import "./mark.css";
 import { BRAND_GREEN, PIECE_IDS, PIECES, VIEWBOX, pointsAttr, type PieceId } from "./wall";
 
 // Optional entrance: pieces slide home along their lattice normals, floor
-// first, roof last — the shield locking together (CSS in globals.css).
+// first, roof last — the shield locking together (CSS in mark.css).
 const LOCK_IN: Record<PieceId, [dx: number, dy: number, delayMs: number]> = {
   BL: [-30, 52, 0], BR: [30, 52, 0],
   ML: [-24, 42, 60], MR: [24, 42, 60],

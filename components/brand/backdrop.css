@@ -1,0 +1,69 @@
+/* The homepage brand backdrop (WallBackdrop.tsx). Moved out of app/globals.css in v4 Phase 3, when the
+   backdrop was unmounted from the redesigned home page; Phase 4 decides whether the mark moves again.
+
+   The WalSec mark, fixed behind the content. The stage is sized in svh so
+   mobile URL bars never resize it; every piece is its own composited layer
+   (transforms only), positioned in % of the stage. Deep brand-green panels
+   with brand-green hairlines (--wall-stroke brightens while the system is
+   active; phones stay a notch calmer where text overlaps more). */
+.wall-stage {
+  --wall-fill: rgb(48 150 122 / 0.19);
+  --wall-stroke: 0.52;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: min(74vh, 96vw);
+  height: min(74svh, 96vw);
+  aspect-ratio: 600 / 780;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  animation: wallIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+@media (max-width: 639px) {
+  .wall-stage {
+    --wall-fill: rgb(48 150 122 / 0.15);
+    --wall-stroke: 0.42;
+  }
+}
+.wall-piece,
+.wall-blueprint {
+  position: absolute;
+  overflow: visible;
+}
+.wall-piece {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.wall-piece polygon {
+  fill: var(--wall-fill);
+  stroke: rgb(51 153 125);
+  stroke-opacity: var(--wall-stroke);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.wall-blueprint {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  will-change: opacity;
+}
+.wall-blueprint polygon {
+  fill: none;
+  stroke: rgb(148 163 184 / 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes wallIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-stage {
+    animation: none;
+  }
+}

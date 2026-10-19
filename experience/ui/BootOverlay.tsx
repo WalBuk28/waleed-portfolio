@@ -64,7 +64,7 @@ export function BootOverlay({ onEnter }: { onEnter: () => void }) {
       className="fixed inset-0 z-[60] flex items-center justify-center bg-void"
     >
       <div className="w-full max-w-xl px-6">
-        <p className="eyebrow mb-4">
+        <p className="j-eyebrow mb-4">
           <span className="inline-block h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-accent" />
           WALSEC OS · {profile.name.toUpperCase()} · SECURE BOOT
         </p>
@@ -88,10 +88,10 @@ export function BootOverlay({ onEnter }: { onEnter: () => void }) {
           transition={{ duration: 0.4 }}
           className="mt-6 flex flex-wrap items-center gap-3"
         >
-          <button onClick={() => enter(true)} className="btn-primary" autoFocus>
+          <button onClick={() => enter(true)} className="j-btn-primary" autoFocus>
             ENTER + SOUND ▸
           </button>
-          <button onClick={() => enter(false)} className="btn-ghost">
+          <button onClick={() => enter(false)} className="j-btn-ghost">
             ENTER SILENT
           </button>
           <button

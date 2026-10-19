@@ -1,0 +1,101 @@
+/*
+ * Styles for the opt-in 3D journey only. Loaded with the lazy Journey chunk,
+ * so the 2D site never ships them. These keep the journey's original look
+ * (moved out of app/globals.css when the 2D site was redesigned in v4
+ * Phase 3); Phase 5 restyles the journey.
+ */
+
+.j-eyebrow {
+  @apply inline-flex items-center gap-2 font-mono text-2xs uppercase tracking-wider2 text-ink-muted;
+}
+
+.j-chip {
+  @apply inline-flex items-center rounded-full border border-edge bg-raised/60 px-2.5 py-1 font-mono text-2xs text-ink-secondary;
+}
+
+.j-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-accent px-5 py-2.5 text-sm font-semibold text-void transition-all duration-200 hover:shadow-glow-emerald hover:brightness-110 active:scale-[0.98];
+}
+
+.j-btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-edge bg-surface/60 px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:border-emerald-accent/50 hover:bg-raised active:scale-[0.98];
+}
+
+/* Floating decrypt panel (drei <Html> + framer-motion) */
+.jpanel {
+  @apply max-w-[80vw] rounded-xl border border-edge bg-surface/85 p-4 shadow-panel backdrop-blur-md;
+  pointer-events: auto;
+  box-shadow:
+    0 0 0 1px rgba(52, 211, 153, 0.06) inset,
+    0 8px 40px -12px rgba(0, 0, 0, 0.8),
+    0 0 42px -18px rgba(52, 211, 153, 0.28);
+}
+.jpanel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(52, 211, 153, 0.4),
+    transparent 30%,
+    transparent 70%,
+    rgba(56, 189, 248, 0.35)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* touch devices: journey panels become a viewport-pinned bottom sheet so
+   nothing ever clips below the fold; tall content scrolls internally.
+   .jsheet-wrap is the drei <Html> wrapper, pinned at the sticky layer's
+   origin and stretched over it so the sheet can anchor to the viewport. */
+.jsheet-wrap {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* drei's inner div is a zero-size absolute box — stretch it so the sheet's
+   bottom offset resolves against the full viewport layer */
+.jsheet-inner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* desktop vortex dossier: dead-center of the viewport, between the nodes */
+.jcenter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.jpanel-center {
+  max-height: 76vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.jsheet {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(3.1rem + env(safe-area-inset-bottom, 0px));
+  max-width: none;
+  max-height: 46vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* hide the virtual scroller's scrollbar (drei ScrollControls) */
+#journey-gl .no-scrollbar {
+  scrollbar-width: none;
+}
+#journey-gl .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -95,7 +95,7 @@ export function ContactGate() {
       {/* contact + index panel */}
       <Panel position={[0, 1.45, 0]} visible={show} width={430} align="center" z={[38, 0]}>
         <div className="text-center">
-          <p className="eyebrow mb-2 justify-center">
+          <p className="j-eyebrow mb-2 justify-center">
             <span className="inline-block h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-accent" />
             {SEC.label}
           </p>
@@ -105,24 +105,24 @@ export function ContactGate() {
           </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <a href={`mailto:${profile.email}`} className="btn-primary !px-4 !py-2 !text-xs">
+            <a href={`mailto:${profile.email}`} className="j-btn-primary !px-4 !py-2 !text-xs">
               {profile.email}
             </a>
-            <button onClick={copyEmail} className="btn-ghost !px-3 !py-2 !text-xs" aria-label="Copy email address">
+            <button onClick={copyEmail} className="j-btn-ghost !px-3 !py-2 !text-xs" aria-label="Copy email address">
               {copied ? "COPIED ✓" : "COPY"}
             </button>
           </div>
           <div className="mt-2 flex items-center justify-center gap-2">
-            <a href={profile.github} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-1.5 !text-xs">
+            <a href={profile.github} target="_blank" rel="noreferrer" className="j-btn-ghost !px-4 !py-1.5 !text-xs">
               GitHub
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-1.5 !text-xs">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="j-btn-ghost !px-4 !py-1.5 !text-xs">
               LinkedIn
             </a>
           </div>
 
           <div className="mt-5 border-t border-edge pt-4 text-left">
-            <p className="eyebrow mb-2">ALL CASE FILES</p>
+            <p className="j-eyebrow mb-2">ALL CASE FILES</p>
             <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
               {allCases.map((c) => (
                 <li key={c.slug}>

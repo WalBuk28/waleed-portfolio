@@ -148,7 +148,7 @@ export function PanelHeader({
     accent === "crit" ? "bg-threat-crit" : accent === "electric" ? "bg-electric-accent" : "bg-emerald-accent";
   return (
     <header className="mb-3">
-      <p className="eyebrow mb-1.5">
+      <p className="j-eyebrow mb-1.5">
         <span className={`inline-block h-1.5 w-1.5 rounded-full ${dot} animate-pulse-dot`} />
         {eyebrow}
       </p>
@@ -176,7 +176,7 @@ export function Chips({ items, max = 6 }: { items: string[]; max?: number }) {
   return (
     <div className="mb-3 flex flex-wrap gap-1.5">
       {items.slice(0, max).map((s) => (
-        <span key={s} className="chip !py-0.5">
+        <span key={s} className="j-chip !py-0.5">
           {s}
         </span>
       ))}

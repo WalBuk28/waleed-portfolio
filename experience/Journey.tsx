@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import { Scene } from "./Scene";
 import { Hud } from "./ui/Hud";
 import { BootOverlay } from "./ui/BootOverlay";
+import "./journey.css";
 
 /**
  * The full 3D takeover: persistent canvas + DOM HUD + boot airlock.
