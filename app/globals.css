@@ -76,8 +76,10 @@
     text-wrap: balance;
     hyphens: none;
   }
-  p {
+  p,
+  li {
     text-wrap: pretty;
+    overflow-wrap: break-word; /* long URLs and indicators break instead of widening a phone page */
   }
   /* A closed <details> shows only its summary. Chromium otherwise keeps the
      hidden content laid out (unpainted), which measuring tools read as text. */
