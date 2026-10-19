@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { caseStudies, type CaseStudy } from "@/lib/data";
+import { caseStudies, indicators, type CaseStudy } from "@/lib/data";
+import { EvidenceLookup } from "./EvidenceLookup";
 import { EvidenceBlock } from "./evidence/Evidence";
 import { FlowDiagram } from "./case/FlowDiagram";
 import { architectureSteps, killChainSteps } from "./case/steps";
@@ -112,6 +113,41 @@ export function CaseStudies() {
               </li>
             ))}
           </ul>
+        </Folder>
+
+        <Folder index={FOLDERS + 1} title="Check an indicator">
+          <EvidenceLookup />
+          <details className="mt-12">
+            <summary className="link w-fit cursor-pointer font-semibold">All {indicators.length} indicators</summary>
+            <div className="mt-5 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-small">
+                <thead>
+                  <tr>
+                    {["Indicator", "Type", "Case study"].map((h) => (
+                      <th key={h} scope="col" className="border-b border-muted/40 pb-2 pr-6 font-semibold text-muted">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {indicators.map((ind) => (
+                    <tr key={ind.value}>
+                      <td className="border-b border-muted/20 py-2 pr-6 align-top">
+                        <code className="font-mono">{ind.value}</code>
+                      </td>
+                      <td className="border-b border-muted/20 py-2 pr-6 align-top">{ind.type}</td>
+                      <td className="border-b border-muted/20 py-2 align-top">
+                        <Link href={`/work/${ind.slug}`} className="link">
+                          {caseStudies.find((c) => c.slug === ind.slug)?.title}
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
         </Folder>
       </div>
     </section>

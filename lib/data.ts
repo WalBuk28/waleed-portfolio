@@ -1018,6 +1018,55 @@ alert if outbound HTTP to practicalmalwareanalysis[.]com`,
 ];
 
 // ── Experience (dates aligned to CV; the internship is the only employment) ──
+// ── Evidence lookup: every indicator published on the case-study pages ──
+// Nothing here is new: each value and note repeats what its case study shows
+// (text, kill chain or evidence block). The lookup only searches this list.
+export type Indicator = { value: string; type: string; slug: string; note: string; aliases?: string[] };
+
+export const indicators: Indicator[] = [
+  // pentest-malware
+  { value: "192.168.50.130", type: "IPv4", slug: "pentest-malware", note: "The lab host (“Besure Bank”) in the black-box penetration test." },
+  { value: "practicalmalwareanalysis[.]com", type: "Domain", slug: "pentest-malware", note: "C2 in the service DLL’s strings (hxxp://practicalmalwareanalysis[.]com/serve.html): the Practical Malware Analysis Lab 3-2 lab IOC, not a live threat." },
+  { value: "IPRIP", type: "Service name", slug: "pentest-malware", note: "The persistence service registered by the DLL, masquerading as “Intranet Network Awareness (INA+)”.", aliases: ["INA+", "Intranet Network Awareness", "Intranet Network Awareness (INA+)"] },
+  { value: "svchost.exe", type: "Process", slug: "pentest-malware", note: "The malicious DLL is loaded inside svchost.exe (netsvcs group).", aliases: ["netsvcs"] },
+  { value: "rundll32.exe", type: "Process", slug: "pentest-malware", note: "Detection: alert when rundll32 executes DLLs from user directories (T1218.011).", aliases: ["rundll32"] },
+  { value: "phpinfo.php", type: "File", slug: "pentest-malware", note: "Exposed on the lab web server, found in the penetration test." },
+  { value: "CVE-2014-3566", type: "CVE", slug: "pentest-malware", note: "POODLE: SSLv3 enabled on the lab host." },
+  { value: "CVE-2016-0800", type: "CVE", slug: "pentest-malware", note: "DROWN: SSLv2 enabled on the lab host." },
+  { value: "CVE-2003-0253", type: "CVE", slug: "pentest-malware", note: "Apache 2.0 buffer overflow, referenced in the penetration-test report." },
+  { value: "CVE-2007-1001", type: "CVE", slug: "pentest-malware", note: "PHP code injection: the lab host runs PHP 4.2.2, end of life." },
+  { value: "CVE-2008-0599", type: "CVE", slug: "pentest-malware", note: "PHP variable handling: the lab host runs PHP 4.2.2, end of life." },
+  { value: "T1566.001", type: "ATT&CK", slug: "pentest-malware", note: "Spearphishing Attachment, mapped from the weaponised PDF." },
+  { value: "T1204", type: "ATT&CK", slug: "pentest-malware", note: "User Execution, mapped from the malware evidence." },
+  { value: "T1218.011", type: "ATT&CK", slug: "pentest-malware", note: "Rundll32, mapped from the malware evidence." },
+  { value: "T1543.003", type: "ATT&CK", slug: "pentest-malware", note: "Windows Service: the IPRIP persistence service." },
+  { value: "T1112", type: "ATT&CK", slug: "pentest-malware", note: "Modify Registry, mapped from the malware evidence." },
+  // network-forensics (synthetic teaching captures)
+  { value: "192.168.121.151", type: "IPv4", slug: "network-forensics", note: "The public web server: scanned from three IPs on ports 22, 80 and 443, then the way in (scenario capture)." },
+  { value: "wp-login.php", type: "URL path", slug: "network-forensics", note: "Target of the brute force, which was detected but failed." },
+  { value: "JSESSIONID", type: "Cookie", slug: "network-forensics", note: "The stolen session cookie, reused to upload anonymous.gif to the ScadaBR HMI." },
+  { value: "anonymous.gif", type: "File", slug: "network-forensics", note: "The malicious upload that defaced the ScadaBR HMI." },
+  { value: "T1595", type: "ATT&CK", slug: "network-forensics", note: "Active Scanning: the distributed scan from three IPs." },
+  { value: "T1592", type: "ATT&CK", slug: "network-forensics", note: "Gather Victim Host Information." },
+  { value: "T1046", type: "ATT&CK", slug: "network-forensics", note: "Network Service Discovery." },
+  { value: "T1190", type: "ATT&CK", slug: "network-forensics", note: "Exploit Public-Facing Application: initial access through the public web server." },
+  { value: "T1110.001", type: "ATT&CK", slug: "network-forensics", note: "Password Guessing: the failed brute force." },
+  { value: "T1021.001", type: "ATT&CK", slug: "network-forensics", note: "Remote Desktop Protocol: the pivot into the operations workstation." },
+  { value: "T1552.001", type: "ATT&CK", slug: "network-forensics", note: "Credentials In Files: the stolen session cookie." },
+  { value: "T0866", type: "ATT&CK for ICS", slug: "network-forensics", note: "Exploitation of Remote Services: the malicious POST to the HMI web service." },
+  { value: "T0832", type: "ATT&CK for ICS", slug: "network-forensics", note: "Manipulation of View: the defaced HMI." },
+  { value: "T0862", type: "ATT&CK for ICS", slug: "network-forensics", note: "The ID the submitted report gave by mistake (Supply Chain Compromise); the page corrects it to T0866." },
+  { value: "T0880", type: "ATT&CK for ICS", slug: "network-forensics", note: "The ID the submitted report gave by mistake (Loss of Safety); the page corrects it to T0832." },
+  // incident-response-maturity (teaching scenario, synthetic indicators)
+  { value: "svc-backup-old", type: "Account", slug: "incident-response-maturity", note: "The look-alike service account behind the rogue scheduled task (teaching scenario)." },
+  { value: "T1053.005", type: "ATT&CK", slug: "incident-response-maturity", note: "Scheduled Task, in the STIX object graph." },
+  { value: "T1078.001", type: "ATT&CK", slug: "incident-response-maturity", note: "Default/Local Accounts (svc-backup-old), in the STIX object graph." },
+  { value: "T1052.001", type: "ATT&CK", slug: "incident-response-maturity", note: "Exfiltration over USB, in the STIX object graph." },
+  { value: "T1071", type: "ATT&CK", slug: "incident-response-maturity", note: "Application-Layer C2, in the STIX object graph." },
+  // ai-phishing-detection
+  { value: "T1566.002", type: "ATT&CK", slug: "ai-phishing-detection", note: "Phishing, named as the initial-access vector the detector addresses." },
+];
+
 export type Experience = {
   company: string;
   role: string;
