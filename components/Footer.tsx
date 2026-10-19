@@ -1,96 +1,77 @@
-import { Mail, Linkedin, Github, Command } from "lucide-react";
-import { profile, navLinks } from "@/lib/data";
+import Link from "next/link";
+import { profile, education } from "@/lib/data";
 import { WalSecMark } from "./brand/WalSecMark";
 
+/** Twelve semicircular scallops (six on a phone) along the top edge of the card. */
+function Scallops({ count, className }: { count: number; className?: string }) {
+  const w = count * 100;
+  let d = "M0,50";
+  for (let i = 0; i < count; i++) d += ` A50,50 0 0 1 ${(i + 1) * 100},50`;
+  return (
+    <svg viewBox={`0 0 ${w} 50`} className={`block h-auto w-full ${className ?? ""}`} aria-hidden focusable="false">
+      <path d={`${d} Z`} fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * The back of the card the home page opens with: the name returns, the
+ * address block holds every way to reach him, the mark is the stamp.
+ */
 export function Footer() {
   const year = new Date().getFullYear();
+  const rows: { label: string; href: string; external?: boolean; download?: string }[] = [
+    { label: profile.email, href: `mailto:${profile.email}` },
+    { label: "LinkedIn", href: profile.linkedin, external: true },
+    { label: `GitHub: ${profile.handle}`, href: profile.github, external: true },
+    { label: "Download CV (PDF)", href: profile.cv, download: "Muhammad_Waleed_CV.pdf" },
+  ];
+
   return (
-    <footer className="relative border-t border-edge bg-void/60">
-      <div className="section py-12">
-        <div className="grid gap-10 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="wrap pb-[var(--margin)] pt-24 sm:pt-32">
+      <div className="mx-auto max-w-[1376px] text-field">
+        <Scallops count={12} className="hidden sm:block" />
+        <Scallops count={6} className="sm:hidden" />
+      </div>
+      <div className="mx-auto -mt-px max-w-[1376px] bg-field px-6 pb-8 pt-6 text-field-ink sm:px-12 sm:pb-10 sm:pt-8">
+        <div className="grid gap-12 md:grid-cols-2">
           <div>
-            <a
-              href="#top"
-              className="inline-flex items-center gap-2 font-display text-lg font-bold"
-            >
-              <WalSecMark className="h-7 w-auto" />
-              WalSec
-            </a>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-secondary">
-              {profile.fullName} — {profile.role}. Threat intelligence, network
-              forensics and the software that backs it up.
-            </p>
-            <p className="mt-4 flex items-center gap-1.5 font-mono text-2xs text-ink-muted">
-              <Command className="h-3 w-3" />
-              Press ⌘K / Ctrl-K to jump anywhere
+            <p className="t-display text-head">{profile.name}</p>
+            <p className="mt-6 max-w-[34ch] text-body">
+              {profile.role} in Dubai. {education.degree}, {education.result}.
             </p>
           </div>
 
-          <nav aria-label="Footer">
-            <h3 className="font-mono text-2xs uppercase tracking-wider2 text-ink-muted">
-              Navigate
-            </h3>
-            <ul className="mt-4 space-y-2.5">
-              {navLinks.map((l) => (
-                <li key={l.href}>
+          <div className="relative md:pr-28">
+            <WalSecMark
+              color="currentColor"
+              className="mb-8 h-20 w-auto bg-field md:absolute md:right-0 md:top-0 md:mb-0 md:h-24"
+            />
+            <ul className="space-y-3 text-lead">
+              {rows.map((r) => (
+                <li key={r.label}>
                   <a
-                    href={l.href}
-                    className="text-sm text-ink-secondary transition-colors hover:text-emerald-accent"
+                    href={r.href}
+                    className="link break-words font-semibold"
+                    {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    {...(r.download ? { download: r.download } : {})}
                   >
-                    {l.label}
+                    {r.label}
                   </a>
                 </li>
               ))}
-            </ul>
-          </nav>
-
-          <div>
-            <h3 className="font-mono text-2xs uppercase tracking-wider2 text-ink-muted">
-              Connect
-            </h3>
-            <ul className="mt-4 space-y-2.5">
               <li>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-emerald-accent"
-                >
-                  <Mail className="h-3.5 w-3.5" /> Email
-                </a>
-              </li>
-              <li>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-emerald-accent"
-                >
-                  <Linkedin className="h-3.5 w-3.5" /> LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-emerald-accent"
-                >
-                  <Github className="h-3.5 w-3.5" /> GitHub
-                </a>
+                <Link href="/journey" className="link font-semibold">
+                  3D version
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-edge pt-6 sm:flex-row">
-          <p className="font-mono text-2xs text-ink-muted">
-            © {year} {profile.fullName}. Built with Next.js, Tailwind & Framer
-            Motion.
-          </p>
-          <p className="flex items-center gap-1.5 font-mono text-2xs text-ink-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-accent animate-pulse-dot" />
-            Systems nominal
-          </p>
-        </div>
+        <p className="mt-16 text-center text-small">
+          © {year} {profile.fullName}
+        </p>
       </div>
     </footer>
   );

@@ -1,29 +1,22 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Background } from "@/components/Background";
 
 export default function NotFound() {
   return (
-    <>
-      <Background />
-      <main className="grid min-h-screen place-items-center px-6 text-center">
-        <div>
-          <p className="font-mono text-sm text-threat-crit">
-            [404] segment not found
-          </p>
-          <h1 className="mt-4 font-display text-6xl font-bold sm:text-8xl">
-            <span className="grad-text">Access denied</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-md text-ink-secondary">
-            This route isn’t in the routing table. Let’s get you back to safe
-            ground.
-          </p>
-          <Link href="/" className="btn-primary mt-8">
-            <ArrowLeft className="h-4 w-4" />
-            Return home
+    <main id="main" className="wrap grid min-h-[100svh] place-items-center py-16">
+      <div className="w-full max-w-xl bg-paper p-8 sm:p-12">
+        <h1 className="t-display text-head">Page not found</h1>
+        <p className="mt-6 max-w-[40ch] text-body">
+          There is no page at this address. Every case study is listed on the home page.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link href="/" className="btn">
+            Back to the home page
+          </Link>
+          <Link href="/#work" className="link">
+            See the case studies
           </Link>
         </div>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

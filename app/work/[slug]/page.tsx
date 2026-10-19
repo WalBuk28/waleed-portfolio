@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { caseStudies, profile } from "@/lib/data";
 import { Icon } from "@/lib/icons";
-import { Background } from "@/components/Background";
 import { SiteChrome } from "@/components/SiteChrome";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/ui/Reveal";
@@ -64,7 +63,6 @@ export default async function WorkPage({
 
   return (
     <>
-      <Background />
       <SiteChrome />
       <main id="main" className="pt-24">
         <article className="section pb-16">

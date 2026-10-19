@@ -83,7 +83,7 @@ export function Experience() {
                 {education.school}
               </p>
               <p className="mt-2 text-sm text-ink-secondary">
-                {education.result}
+                {education.result}, awarded {education.awarded}
               </p>
               <p className="mt-1 font-mono text-2xs text-ink-muted">
                 {education.period}

@@ -909,7 +909,8 @@ export const certifications: Certification[] = [
 export const education = {
   degree: "BSc (Hons) Cyber Security",
   school: "De Montfort University (studied at DMU Dubai)",
-  result: "First Class Honours · awarded 16 July 2026",
+  result: "First Class Honours",
+  awarded: "16 July 2026",
   period: "Oct 2023 – Jul 2026",
 };
 

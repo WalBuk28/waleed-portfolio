@@ -1,4 +1,3 @@
-import { Background } from "@/components/Background";
 import { SiteChrome } from "@/components/SiteChrome";
 import { Hero } from "@/components/Hero";
 import { CaseStudies } from "@/components/CaseStudies";
@@ -15,7 +14,6 @@ import { Footer } from "@/components/Footer";
 export function FlatSite() {
   return (
     <>
-      <Background />
       <SiteChrome />
       <main id="main">
         <Hero />
