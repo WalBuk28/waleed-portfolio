@@ -47,11 +47,11 @@ export async function generateMetadata({
 /** One row of the report: its heading in the left third, the body in the right two-thirds. */
 function Row({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="wrap grid gap-5 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-x-[var(--gutter)]">
-      <h2 id={id} className="text-lead font-bold leading-tight lg:col-span-3">
+    <section aria-labelledby={id} className="wrap grid gap-5 pt-16 sm:pt-24 md:grid-cols-12 md:gap-x-[var(--gutter)]">
+      <h2 id={id} className="text-lead font-bold leading-tight md:col-span-3">
         {title}
       </h2>
-      <div className="min-w-0 lg:col-span-8 lg:col-start-5">{children}</div>
+      <div className="min-w-0 md:col-span-9 lg:col-span-8 lg:col-start-5">{children}</div>
     </section>
   );
 }
@@ -93,7 +93,17 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                     {study.repos!.length > 1 ? `Code: ${repo.split("/").pop()}` : "Code on GitHub"}
                   </a>
                 ))}
-                {study.repoNote && <p className="text-muted">{study.repoNote}</p>}
+                {study.repoNote && (
+                  <>
+                    <a
+                      href={`mailto:${profile.email}?subject=${encodeURIComponent(`${study.title}: demo request`)}`}
+                      className="btn"
+                    >
+                      Request a demo
+                    </a>
+                    <p className="text-muted">{study.repoNote}</p>
+                  </>
+                )}
               </div>
             </div>
           </header>

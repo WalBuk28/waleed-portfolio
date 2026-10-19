@@ -79,6 +79,11 @@
   p {
     text-wrap: pretty;
   }
+  /* A closed <details> shows only its summary. Chromium otherwise keeps the
+     hidden content laid out (unpainted), which measuring tools read as text. */
+  details:not([open]) > :not(summary) {
+    display: none;
+  }
   /* keyboard focus: visible, in the accent, square like everything else */
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -144,6 +149,32 @@
   .btn-ink:hover {
     background: var(--ink);
     color: var(--bg);
+  }
+
+  /* Real data tables (evidence, indicators): the one place rows get a rule. */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--step-small);
+  }
+  .data-table th,
+  .data-table td {
+    padding: 0.6rem 0.9rem 0.6rem 0;
+    vertical-align: top;
+    border-bottom: 1px solid rgb(154 168 162 / 0.25); /* taste-skill-ignore: rows of a real table */
+  }
+  @media (min-width: 640px) {
+    .data-table th,
+    .data-table td {
+      padding-right: 1.5rem;
+    }
+  }
+  .data-table th {
+    padding-top: 0;
+    font-weight: 600;
+    color: var(--muted);
+    vertical-align: bottom;
   }
 
   /* Text links: underlined so they never rely on colour alone. */

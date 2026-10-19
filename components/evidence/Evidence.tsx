@@ -130,11 +130,11 @@ function Cell({ text }: { text: string }) {
 function EvidenceTable({ head, rows, className }: { head: string[]; rows: string[][]; className?: string }) {
   return (
     <div className={`overflow-x-auto ${className ?? ""}`}>
-      <table className="w-full border-collapse text-left text-small">
+      <table className="data-table">
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="border-b border-muted/40 pb-2 pr-6 align-bottom font-semibold text-muted">
+              <th key={h} scope="col">
                 {h}
               </th>
             ))}
@@ -144,7 +144,7 @@ function EvidenceTable({ head, rows, className }: { head: string[]; rows: string
           {rows.map((r) => (
             <tr key={r.join("|")}>
               {r.map((cell, i) => (
-                <td key={i} className="border-b border-muted/20 py-2.5 pr-6 align-top tabular-nums">
+                <td key={i} className="tabular-nums">
                   <Cell text={cell} />
                 </td>
               ))}

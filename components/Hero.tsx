@@ -14,7 +14,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="wrap flex min-h-[100svh] items-center pb-8 pt-[calc(var(--nav-h)+1rem)] sm:pb-12"
+      className="wrap flex items-center pb-4 pt-[calc(var(--nav-h)+1rem)] sm:pt-[calc(var(--nav-h)+3rem)] lg:min-h-[100svh] lg:pb-12 lg:pt-[calc(var(--nav-h)+1rem)]"
     >
       <div className="mx-auto flex w-full max-w-[64rem] flex-col justify-between gap-10 bg-field p-5 text-field-ink [container-type:inline-size] sm:p-10 lg:min-h-[62svh]">
         <h1 id="hero-title" className="t-display text-[20.8cqw] sm:whitespace-nowrap sm:text-[12.6cqw]">

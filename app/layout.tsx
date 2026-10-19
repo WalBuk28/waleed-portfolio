@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google"; // taste-skill-ignore: the code face, used only in <code> and <pre>
 import { profile } from "@/lib/data";
 import { Providers } from "@/components/Providers";
 import { Analytics } from "@vercel/analytics/next";

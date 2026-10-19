@@ -29,12 +29,14 @@ function find(query: string): Indicator[] {
 /**
  * The page's one live thing: look up an indicator in the evidence published
  * on this site. Like the A-TIOC Hub, it answers from local evidence or says
- * there is none. The full list is in the HTML below, for readers without
- * JavaScript.
+ * there is none. Every indicator is also listed, each a link to its case
+ * study, so the list works without JavaScript; with it, a click runs the
+ * lookup instead.
  */
 export function EvidenceLookup() {
   const [query, setQuery] = useState("");
   const [result, setResult] = useState<{ query: string; hits: Indicator[] } | null>(null);
+  const lookUp = (q: string) => q.trim() && setResult({ query: q.trim(), hits: find(q) });
 
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--gutter)]">
@@ -48,7 +50,7 @@ export function EvidenceLookup() {
           className="mt-6 flex flex-col gap-3 sm:flex-row"
           onSubmit={(e) => {
             e.preventDefault();
-            if (query.trim()) setResult({ query: query.trim(), hits: find(query) });
+            lookUp(query);
           }}
         >
           <label htmlFor="indicator" className="sr-only">
@@ -70,7 +72,8 @@ export function EvidenceLookup() {
         </form>
       </div>
 
-      <div aria-live="polite" className="lg:col-span-6 lg:col-start-7">
+      <div className="lg:col-span-6 lg:col-start-7">
+        <div aria-live="polite">
         {result &&
           (result.hits.length ? (
             <ul className="space-y-5">
@@ -96,6 +99,26 @@ export function EvidenceLookup() {
               <p className="mt-1">This indicator does not appear in any case study on this site.</p>
             </div>
           ))}
+        </div>
+
+        <p className={`text-small text-muted ${result ? "mt-8" : ""}`}>All {indicators.length} indicators on this site</p>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+          {indicators.map((ind) => (
+            <li key={ind.value}>
+              <a
+                href={`/work/${ind.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setQuery(ind.value);
+                  lookUp(ind.value);
+                }}
+                className="link text-small"
+              >
+                <code className="font-mono">{ind.value}</code>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
