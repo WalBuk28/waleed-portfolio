@@ -11,9 +11,23 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { posterTile } from "@/components/screen/poster";
 import { paletteItems } from "@/lib/palette";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteUpdated } from "@/lib/data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+};
+
+// The home page is his profile: it names the Person the layout declares as its subject.
+const url = "https://walsec.com";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${url}/#profilepage`,
+  url,
+  dateModified: siteUpdated,
+  mainEntity: { "@id": `${url}/#person` },
+  isPartOf: { "@id": `${url}/#website` },
 };
 
 /**
@@ -24,6 +38,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="screen-page" data-screen="home" style={{ "--poster-tile": posterTile(), "--poster-day": posterTile("rgba(10,15,36,0.025)") } as CSSProperties}>
+      <JsonLd data={jsonLd} />
       <Frame />
       <Palette items={paletteItems()} />
       <main id="main" tabIndex={-1}>

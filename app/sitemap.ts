@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { caseStudies, siteUpdated } from "@/lib/data";
+import { caseStudies, siteUpdated, studyUpdated } from "@/lib/data";
 
 const base = "https://walsec.com";
 
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, lastModified: siteUpdated, changeFrequency: "monthly", priority: 1 },
     ...caseStudies.map((c) => ({
       url: `${base}/work/${c.slug}`,
-      lastModified: c.updated ?? siteUpdated,
+      lastModified: studyUpdated(c),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

@@ -185,7 +185,12 @@ export type CaseStudy = {
 };
 
 // Last content change, for the sitemap. Bump it (or a study's `updated`) when the copy changes.
-export const siteUpdated = "2026-10-19";
+// 25 Nov 2026: the full name went into every page's title, metadata and structured data.
+export const siteUpdated = "2026-11-25";
+
+/** A case study's last change: its own date or a site-wide one, whichever is later. */
+export const studyUpdated = (c: { updated?: string }) =>
+  c.updated && c.updated > siteUpdated ? c.updated : siteUpdated;
 
 export const caseStudies: CaseStudy[] = [
   // ---------------------------------------------------------------------------
