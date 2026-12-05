@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseStudies, profile, weaves } from "@/lib/data";
+import { caseStudies, profile, studyUpdated, weaves } from "@/lib/data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Frame } from "@/components/frame/Frame";
 import { Palette } from "@/components/frame/Palette";
 import { Footer } from "@/components/Footer";
@@ -14,6 +15,8 @@ import { posterTile } from "@/components/screen/poster";
 import { paletteItems } from "@/lib/palette";
 
 export const dynamicParams = false;
+
+const siteUrl = "https://walsec.com";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -76,6 +79,34 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const weave = weaves[study.slug];
   const limits = study.sections.filter((s) => s.heading === "Limitations");
   const details = study.sections.filter((s) => s.heading !== "Limitations");
+  const pageUrl = `${siteUrl}/work/${study.slug}`;
+  // The case study as an article by the Person the layout declares, and its place in the site.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${pageUrl}#article`,
+        headline: study.title,
+        description: study.description,
+        url: pageUrl,
+        mainEntityOfPage: pageUrl,
+        image: `${pageUrl}/opengraph-image`,
+        dateModified: studyUpdated(study),
+        author: { "@id": `${siteUrl}/#person` },
+        publisher: { "@id": `${siteUrl}/#person` },
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        keywords: study.tags.join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: study.title, item: pageUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <div
@@ -84,6 +115,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
       data-seed={study.slug}
       style={{ "--poster-tile": posterTile() } as CSSProperties}
     >
+      <JsonLd data={jsonLd} />
       <Frame page="case" label="Case study" />
       <Palette items={paletteItems()} />
       <main id="main" tabIndex={-1}>
